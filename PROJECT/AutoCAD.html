@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(5px);
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 30px #000;
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-white font-sans">
+
+  <div class="max-w-5xl mx-auto px-4 py-12">
+
+    <!-- Back Button -->
+    <a href="project.html" class="text-yellow-400 hover:text-yellow-200 mb-6 inline-block">
+      &larr; Back to Projects
+    </a>
+
+    <!-- Project Title -->
+    <h1 class="text-4xl font-bold text-yellow-400 mb-4">AutoCAD Pulley Design Project</h1>
+
+    <!-- Subheading -->
+    <h2 class="text-lg text-gray-300 mb-8">2D & 3D Modeling using AutoCAD – Industrial Mechanical Design</h2>
+
+    <!-- Description -->
+    <div class="prose prose-invert max-w-none">
+      <p>
+        This project involved the creation of both 2D and 3D models of a fast and loose pulley system using AutoCAD. It demonstrates skills in geometric dimensioning, constraint-based design, and the use of layers, hatching, and annotations.
+      </p><br><br>
+      <ul>
+        <li><strong>Software Used:</strong> AutoCAD</li><br>
+        <li><strong>Category:</strong> Mechanical Drafting</li><br>
+        <li><strong>Skills Applied:</strong> 2D sketching, layering, annotation</li><br>
+      </ul>
+      <p>
+        The fast pulley is keyed to the shaft and rotates with it, while the loose pulley runs freely. This system allows a machine to be started or stopped by shifting the belt from one pulley to the other. The modeling process included real-world dimensional constraints, which made the simulation closer to industrial conditions.
+      </p>
+    </div><br><br><br>
+
+    <!-- Image Gallery -->
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <img src="PROJECT\AutoCAD\FAST AND LOOSE PULLEYS.jpg" alt="Main View" class="rounded-lg shadow-lg cursor-pointer" onclick="openLightbox(this.src)">
+      <img src="PROJECT\AutoCAD\FAST AND LOOSE PULLEYS.png" alt="Side View" class="rounded-lg shadow-lg cursor-pointer" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="Expanded View">
+    </div>
+
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
